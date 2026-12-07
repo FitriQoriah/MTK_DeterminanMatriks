@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DETERMINANT ADVENTURE | Matematika Kelas XI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --green-dark: #1c3b2f;
+      --green-mid: #2d5948;
+      --sage-main: #7fa38d;
+      --sage-soft: #d9e7de;
+      --sage-bg: #f3f7f4;
+      --yellow-pastel: #fef7d4;
+      --yellow-warm: #f5d66b;
+      --yellow-dark: #7d610e;
+      --white: #ffffff;
+      --text-main: #1b2822;
+      --text-muted: #50665b;
+      --border: #cce0d4;
+      --ok: #1b7a43;
+      --err: #c0392b;
+      --radius: 14px;
+      --shadow: 0 6px 22px rgba(28, 59, 47, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--sage-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    /* APP BAR & TABS */
+    .app-bar {
+      background: var(--green-dark);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .app-bar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--yellow-warm);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 6px 10px;
+      border-radius: 9px;
+    }
+
+    .brand-name {
+      display: block;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-meta {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--sage-soft);
+    }
+
+    .student-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: var(--yellow-pastel);
+    }
+
+    .main-tabs {
+      background: var(--green-mid);
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 8px 16px;
+      scrollbar-width: none;
+    }
+
+    .main-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--sage-soft);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+    }
+
+    .nav-tab.active {
+      background: var(--yellow-warm);
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    /* CONTAINER & SECTIONS */
+    .container {
+      max-width: 1020px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .section-view {
+      display: none;
+      animation: fadeSlide 0.32s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      display: inline-block;
+      background: var(--yellow-pastel);
+      color: var(--yellow-dark);
+      border: 1px solid var(--yellow-warm);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* WELCOME PAGE */
+    .welcome-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 780px) {
+      .welcome-card {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .welcome-visual {
+      background: linear-gradient(155deg, var(--green-dark), var(--green-mid));
+      color: var(--white);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .tag-pill {
+      background: var(--yellow-warm);
+      color: var(--green-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .det-illustration {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .det-bar {
+      width: 4px;
+      height: 100px;
+      background: var(--yellow-warm);
+      border-radius: 2px;
+    }
+
+    .det-matrix-demo {
+      display: grid;
+      grid-template-columns: repeat(2, 46px);
+      gap: 10px;
+    }
+
+    .det-matrix-demo span {
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .d-down {
+      background: rgba(127, 163, 141, 0.35);
+      border: 1.5px solid #a7d7b8;
+      color: #ffffff;
+    }
+
+    .d-up {
+      background: rgba(245, 214, 107, 0.25);
+      border: 1.5px solid var(--yellow-warm);
+      color: var(--yellow-pastel);
+    }
+
+    .formula-hero {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--yellow-warm);
+      margin-bottom: 10px;
+    }
+
+    .visual-caption {
+      font-size: 0.85rem;
+      color: var(--sage-soft);
+      max-width: 270px;
+    }
+
+    .welcome-body {
+      padding: 28px 24px;
+    }
+
+    .welcome-body h1 {
+      font-size: 1.62rem;
+      line-height: 1.25;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .highlight-pastel {
+      background: var(--yellow-pastel);
+      padding: 0 6px;
+      border-radius: 6px;
+    }
+
+    .intro-text {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .login-box {
+      background: var(--sage-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .login-box h3 {
+      font-size: 1rem;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+
+    .usage-guide {
+      background: var(--yellow-pastel);
+      border: 1px solid var(--yellow-warm);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .usage-guide summary {
+      font-weight: 700;
+      color: var(--yellow-dark);
+      cursor: pointer;
+    }
+
+    .usage-guide ol {
+      margin: 8px 0 0 20px;
+    }
+
+    /* FORM & BUTTONS */
+    .form-field {
+      margin-bottom: 13px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: var(--white);
+      color: var(--text-main);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green-mid);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      min-height: 44px;
+      transition: 0.18s;
+    }
+
+    .btn-primary {
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-mid);
+    }
+
+    .btn-pastel {
+      background: var(--yellow-warm);
+      color: var(--green-dark);
+    }
+
+    .btn-pastel:hover {
+      background: #ecc74c;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--green-dark);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--sage-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      min-height: 38px;
+    }
+
+    .btn-lg {
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* CARDS & TUJUAN */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .goals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .goal-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
+    }
+
+    .goal-num {
+      background: var(--green-dark);
+      color: var(--yellow-warm);
+      font-weight: 800;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .goal-item h4 {
+      color: var(--green-dark);
+      margin-bottom: 3px;
+    }
+
+    .goal-item p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    .docs-card {
+      background: var(--yellow-pastel);
+      border: 1.5px solid var(--yellow-warm);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .docs-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* MATERI A - D */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sub-tab {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .sub-tab.active {
+      background: var(--green-dark);
+      color: var(--white);
+      border-color: var(--green-dark);
+    }
+
+    .mat-panel {
+      display: none;
+    }
+
+    .mat-panel.active {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    .styled-table th {
+      background: var(--green-mid);
+      color: var(--white);
+      padding: 10px;
+      text-align: left;
+    }
+
+    .styled-table td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+    }
+
+    .example-callout {
+      background: var(--sage-bg);
+      border-left: 4px solid var(--green-dark);
+      padding: 13px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 0.91rem;
+    }
+
+    .math-center {
+      background: var(--yellow-pastel);
+      border: 1px solid var(--yellow-warm);
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1.02rem;
+      margin: 12px 0;
+    }
+
+    .grid-2-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 740px) {
+      .grid-2-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .visual-box, .step-box {
+      background: var(--sage-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .diag-2x2-demo {
+      display: grid;
+      grid-template-columns: repeat(2, 54px);
+      gap: 10px;
+      justify-content: center;
+      margin: 14px auto;
+      border-left: 3px solid var(--green-dark);
+      border-right: 3px solid var(--green-dark);
+      padding: 6px 12px;
+      width: fit-content;
+    }
+
+    .d-cell {
+      padding: 10px;
+      text-align: center;
+      font-weight: 800;
+      border-radius: 8px;
+    }
+
+    .down-bg {
+      background: #cce8d6;
+      color: var(--green-dark);
+      border: 1.5px solid #2d5948;
+    }
+
+    .up-bg {
+      background: var(--yellow-pastel);
+      color: var(--yellow-dark);
+      border: 1.5px solid var(--yellow-warm);
+    }
+
+    .dot-down, .dot-up {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+    }
+
+    .dot-down { background: #2d5948; }
+    .dot-up { background: #e0b422; }
+
+    .step-list {
+      margin: 8px 0 0 18px;
+      font-size: 0.9rem;
+    }
+
+    .mini-practice {
+      background: var(--yellow-pastel);
+      border: 1.5px solid var(--yellow-warm);
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 14px;
+    }
+
+    .inline-check {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      max-width: 360px;
+    }
+
+    .fb-inline {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* SARRUS & COFACTOR VISUALS */
+    .sarrus-visual-card {
+      background: var(--sage-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .sarrus-grid {
+      display: inline-grid;
+      grid-template-columns: repeat(5, 42px);
+      gap: 8px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .sarrus-grid span {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .sarrus-grid .col-copy {
+      background: var(--yellow-pastel);
+      border-style: dashed;
+    }
+
+    .sarrus-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .badge-green {
+      background: #d4f4e2;
+      color: var(--green-dark);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .badge-yellow {
+      background: var(--yellow-pastel);
+      color: var(--yellow-dark);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .cofactor-sign-box {
+      background: var(--sage-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .sign-grid {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 40px);
+      gap: 6px;
+      margin: 8px auto;
+      border-left: 3px solid var(--green-dark);
+      border-right: 3px solid var(--green-dark);
+      padding: 4px 10px;
+    }
+
+    .sign-grid span {
+      background: var(--white);
+      font-weight: 800;
+      padding: 6px;
+      border-radius: 6px;
+    }
+
+    /* MATRIX CALCULATOR */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .calc-layout {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+    }
+
+    .calc-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .matrix-input-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .big-det-label {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .det-lines {
+      border-left: 3px solid var(--green-dark);
+      border-right: 3px solid var(--green-dark);
+      padding: 8px 14px;
+    }
+
+    .calc-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 74px);
+      gap: 10px;
+    }
+
+    .calc-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 68px);
+      gap: 10px;
+    }
+
+    .mat-inp {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem !important;
+      padding: 10px 6px !important;
+    }
+
+    .calc-btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .calc-btn-group .btn:first-child {
+      flex: 1;
+    }
+
+    .calc-output-empty {
+      background: var(--sage-bg);
+      padding: 18px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 10px;
+    }
+
+    .calc-step-card {
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .step-green {
+      background: #e3f7ec;
+      border-left: 4px solid var(--ok);
+    }
+
+    .step-yellow {
+      background: var(--yellow-pastel);
+      border-left: 4px solid #d4a017;
+    }
+
+    .step-sage {
+      background: var(--sage-soft);
+      border-left: 4px solid var(--green-dark);
+    }
+
+    .final-det-banner {
+      background: var(--green-dark);
+      color: var(--yellow-warm);
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    /* INTERACTIVE CHALLENGE */
+    .challenge-hud {
+      background: var(--green-dark);
+      color: var(--yellow-pastel);
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .badge-reward {
+      background: var(--yellow-warm);
+      color: var(--green-dark);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    .progress-track {
+      background: var(--sage-soft);
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 10px 0 18px;
+    }
+
+    .progress-bar-fill {
+      background: var(--green-mid);
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    .ch-option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--sage-bg);
+      border: 1.5px solid var(--border);
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-top: 9px;
+      cursor: pointer;
+    }
+
+    .ch-option-btn:hover {
+      background: var(--sage-soft);
+    }
+
+    .ch-fb {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 0.91rem;
+    }
+
+    .ch-ok {
+      background: #e3f7ec;
+      border: 1px solid #a3e0be;
+      color: #0e4f29;
+    }
+
+    .ch-err {
+      background: #fdecea;
+      border: 1px solid #f5b7b1;
+      color: #78281f;
+    }
+
+    /* KUIS 20 SOAL */
+    .quiz-sticky-bar {
+      position: sticky;
+      top: 96px;
+      z-index: 90;
+      background: var(--yellow-pastel);
+      border: 1.5px solid var(--yellow-warm);
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .quiz-item-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .cat-pill {
+      background: var(--sage-soft);
+      color: var(--green-dark);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .quiz-question-text {
+      font-weight: 700;
+      font-size: 0.97rem;
+      margin-bottom: 12px;
+    }
+
+    .quiz-opt-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .q-choice-btn {
+      text-align: left;
+      background: var(--sage-bg);
+      border: 1.5px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .q-choice-btn:hover:not(:disabled) {
+      background: var(--sage-soft);
+    }
+
+    .q-choice-btn.ans-correct {
+      background: #d4f4e2;
+      border-color: var(--ok);
+      color: #0e4f29;
+      font-weight: 700;
+    }
+
+    .q-choice-btn.ans-wrong {
+      background: #fadbd8;
+      border-color: var(--err);
+      color: #78281f;
+    }
+
+    .quiz-exp-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--yellow-pastel);
+      border-left: 4px solid var(--yellow-dark);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .result-highlight-card {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: var(--white);
+    }
+
+    .result-highlight-card h3 {
+      color: var(--yellow-warm);
+      margin-bottom: 14px;
+    }
+
+    .summary-4-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .summary-4-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .s-pill {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .s-pill span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--sage-soft);
+    }
+
+    .s-pill strong {
+      font-size: 1.35rem;
+    }
+
+    /* HASIL BELAJAR */
+    .identity-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--sage-bg);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .identity-summary span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .score-cards-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .score-cards-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .sc-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .sc-box span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .sc-box strong {
+      font-size: 1.4rem;
+      color: var(--green-dark);
+    }
+
+    .color-ok { color: var(--ok) !important; }
+    .color-err { color: var(--err) !important; }
+
+    .teacher-note-box {
+      background: var(--sage-soft);
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.91rem;
+    }
+
+    .reflection-preview {
+      background: var(--yellow-pastel);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .reflection-preview h4 {
+      margin-bottom: 8px;
+      color: var(--green-dark);
+    }
+
+    .reflection-preview p {
+      margin-bottom: 6px;
+    }
+
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .final-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="app-bar">
+    <div class="app-bar-inner">
+      <div class="brand-area">
+        <div class="brand-badge">|A|</div>
+        <div>
+          <span class="brand-name">DETERMINANT ADVENTURE</span>
+          <span class="brand-meta">Matematika Kelas XI • Ordo 2×2 & 3×3</span>
+        </div>
+      </div>
+      <div class="student-chip" id="studentChip" style="display: none;">
+        🎓 <strong id="chipNama">Siswa</strong> • <span id="chipKelas">XI</span>
+      </div>
+    </div>
+
+    <!-- MENU NAVIGASI STEP -->
+    <nav class="main-tabs" id="mainTabs" style="display: none;">
+      <button class="nav-tab active" data-target="sec-tujuan">🎯 Tujuan</button>
+      <button class="nav-tab" data-target="sec-materi">📘 Materi (A–D)</button>
+      <button class="nav-tab" data-target="sec-calc">🧮 Matrix Calculator</button>
+      <button class="nav-tab" data-target="sec-challenge">🏆 Challenge (3 Level)</button>
+      <button class="nav-tab" data-target="sec-kuis">📝 Kuis (20 Soal)</button>
+      <button class="nav-tab" data-target="sec-refleksi">💭 Refleksi</button>
+      <button class="nav-tab" data-target="sec-hasil">📊 Hasil Belajar</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- 1. HALAMAN PEMBUKA                                        -->
+    <!-- ========================================================= -->
+    <section id="sec-pembuka" class="section-view active">
+      <div class="welcome-card">
+        <div class="welcome-visual">
+          <span class="tag-pill">Eksplorasi Matriks Kelas XI SMA</span>
+          <div class="det-illustration">
+            <div class="det-bar"></div>
+            <div class="det-matrix-demo">
+              <span class="d-down">a</span><span class="d-up">b</span>
+              <span class="d-up">c</span><span class="d-down">d</span>
+            </div>
+            <div class="det-bar"></div>
+          </div>
+          <div class="formula-hero">det(A) = ad − bc</div>
+          <p class="visual-caption">Temukan nilai tunggal di balik susunan matriks persegi melalui visualisasi diagonal dan kofaktor.</p>
+        </div>
+
+        <div class="welcome-body">
+          <h1>DETERMINANT ADVENTURE:<br><span class="highlight-pastel">Jelajahi Dunia Determinan Matriks!</span></h1>
+          <p class="intro-text">Selamat datang! Media interaktif ini akan memandu kamu memahami determinan matriks ordo 2 × 2 dan 3 × 3 secara bertahap, mulai dari konsep dasar hingga tantangan pemecahan masalah.</p>
+
+          <form id="formIdentitas" class="login-box">
+            <h3>🧑‍🎓 Identitas Peserta Didik</h3>
+            <div class="form-field">
+              <label for="inputNama">Nama Peserta Didik</label>
+              <input type="text" id="inputNama" placeholder="Masukkan nama lengkapmu..." required>
+            </div>
+            <div class="form-field">
+              <label for="inputKelas">Kelas</label>
+              <select id="inputKelas" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="XI-1">XI-1</option>
+                <option value="XI-2">XI-2</option>
+                <option value="XI-3">XI-3</option>
+                <option value="XI-4">XI-4</option>
+                <option value="XI-5">XI-5</option>
+                <option value="XI-6">XI-6</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">🚀 MULAI BELAJAR</button>
+          </form>
+
+          <details class="usage-guide">
+            <summary>📖 Petunjuk Penggunaan Media (Klik untuk membuka)</summary>
+            <ol>
+              <li>Isi <strong>Nama Peserta Didik</strong> dan pilih <strong>Kelas</strong>, lalu tekan tombol <strong>MULAI BELAJAR</strong>.</li>
+              <li>Baca <strong>Tujuan Pembelajaran</strong> dan pelajari seluruh tab pada bagian <strong>Materi (Materi A sampai D)</strong>.</li>
+              <li>Gunakan <strong>Matrix Calculator</strong> untuk menguji berbagai kombinasi angka positif, negatif, dan nol.</li>
+              <li>Selesaikan <strong>Interactive Challenge (3 Level)</strong> untuk melatih ketepatan langkah perhitungan.</li>
+              <li>Kerjakan <strong>20 Soal Kuis Interaktif</strong>, isi <strong>Refleksi Pembelajaran</strong>, lalu tekan <strong>KIRIM HASIL BELAJAR</strong>.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. TUJUAN PEMBELAJARAN                                    -->
+    <!-- ========================================================= -->
+    <section id="sec-tujuan" class="section-view">
+      <div class="section-head">
+        <span class="step-label">Langkah 1 dari 7</span>
+        <h2>Tujuan Pembelajaran</h2>
+        <p>Setelah mengikuti rangkaian pembelajaran pada <strong>DETERMINANT ADVENTURE</strong>, peserta didik mampu:</p>
+      </div>
+
+      <div class="goals-list">
+        <div class="goal-item">
+          <span class="goal-num">1</span>
+          <div>
+            <h4>Memahami Pengertian Determinan Matriks</h4>
+            <p>Menjelaskan makna determinan sebagai nilai skalar unik yang dimiliki oleh setiap matriks persegi serta membedakan notasinya dengan matriks biasa.</p>
+          </div>
+        </div>
+        <div class="goal-item">
+          <span class="goal-num">2</span>
+          <div>
+            <h4>Menentukan Determinan Matriks Ordo 2 × 2</h4>
+            <p>Menghitung determinan matriks berordo 2 × 2 menggunakan selisih hasil kali elemen diagonal utama dan diagonal sekunder.</p>
+          </div>
+        </div>
+        <div class="goal-item">
+          <span class="goal-num">3</span>
+          <div>
+            <h4>Menentukan Determinan Matriks Ordo 3 × 3 dengan Metode Sarrus</h4>
+            <p>Menerapkan aturan penyalinan dua kolom pertama serta penjumlahan diagonal turun dan diagonal naik untuk memperoleh nilai determinan.</p>
+          </div>
+        </div>
+        <div class="goal-item">
+          <span class="goal-num">4</span>
+          <div>
+            <h4>Menentukan Determinan Matriks Ordo 3 × 3 dengan Metode Ekspansi Kofaktor</h4>
+            <p>Menggunakan konsep minor, pola tanda kofaktor, dan pengembangan baris pertama untuk menghitung determinan matriks ordo 3 × 3.</p>
+          </div>
+        </div>
+        <div class="goal-item">
+          <span class="goal-num">5</span>
+          <div>
+            <h4>Menyelesaikan Permasalahan Sederhana</h4>
+            <p>Menerapkan konsep determinan matriks untuk memecahkan persoalan kontekstual dan sistem persamaan linear sederhana.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="docs-card">
+        <div>
+          <strong>📄 Bahan Bacaan Tambahan (Google Docs)</strong>
+          <p>Buka modul ringkasan rumus dan contoh soal pendamping dari guru pada tautan Google Docs berikut.</p>
+        </div>
+        <!-- GANTI PLACEHOLDER DI BAWAH DENGAN URL GOOGLE DOCS MILIK ANDA -->
+        <a id="btnGoogleDocs" href="MASUKKAN_URL_GOOGLE_DOCS_ANDA_DI_SINI" target="_blank" rel="noopener" class="btn btn-pastel">
+          Buka Materi Google Docs ↗
+        </a>
+      </div>
+
+      <div class="footer-nav">
+        <span></span>
+        <button type="button" class="btn btn-primary" onclick="navKe('sec-materi')">Lanjut ke Materi Pembelajaran →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. MATERI PEMBELAJARAN (MATERI A, B, C, D)                -->
+    <!-- ========================================================= -->
+    <section id="sec-materi" class="section-view">
+      <div class="section-head">
+        <span class="step-label">Langkah 2 dari 7</span>
+        <h2>Materi Pembelajaran Determinan Matriks</h2>
+        <p>Pelajari materi secara bertahap dengan memilih sub-materi A hingga D di bawah ini.</p>
+      </div>
+
+      <div class="sub-tabs" id="materiSubTabs">
+        <button class="sub-tab active" data-mat="mat-a">Materi A: Pengertian</button>
+        <button class="sub-tab" data-mat="mat-b">Materi B: Ordo 2 × 2</button>
+        <button class="sub-tab" data-mat="mat-c">Materi C: Ordo 3 × 3</button>
+        <button class="sub-tab" data-mat="mat-d">Materi D: Perbandingan</button>
+      </div>
+
+      <!-- MATERI A -->
+      <div id="mat-a" class="mat-panel active">
+        <div class="card">
+          <h3>Materi A: Pengertian Determinan Matriks</h3>
+          <p><strong>1. Pengertian Determinan:</strong> Determinan adalah suatu <strong>nilai bilangan real (skalar) tunggal</strong> yang dapat dihitung dari unsur-unsur sebuah <strong>matriks persegi</strong> (matriks yang memiliki jumlah baris sama dengan jumlah kolom, seperti 2 × 2 atau 3 × 3).</p>
+          <p style="margin-top: 8px;"><strong>2. Notasi Determinan:</strong> Jika nama matriks adalah <strong>A</strong>, maka determinannya ditulis sebagai <code>det(A)</code> atau menggunakan dua garis tegak <code>|A|</code> (bukan tanda kurung siku <code>[ ]</code>).</p>
+
+          <h4 style="margin-top: 16px;">3. Perbedaan Matriks dan Determinan</h4>
+          <div class="table-wrap">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Aspek Pembeda</th>
+                  <th>Matriks</th>
+                  <th>Determinan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Bentuk Hasil</strong></td>
+                  <td>Susunan bilangan berbentuk persegi/persegi panjang.</td>
+                  <td>Satu nilai bilangan tunggal (skalar).</td>
+                </tr>
+                <tr>
+                  <td><strong>Syarat Ordo</strong></td>
+                  <td>Berlaku untuk semua ordo (m × n).</td>
+                  <td>Hanya dimiliki oleh matriks persegi (n × n).</td>
+                </tr>
+                <tr>
+                  <td><strong>Simbol Kurung</strong></td>
+                  <td>Kurung siku <code>[ ... ]</code> atau kurung biasa <code>( ... )</code>.</td>
+                  <td>Garis tegak lurus <code>| ... |</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="example-callout">
+            <strong>Contoh Sederhana:</strong><br>
+            Jika matriks <code>A = [ 4   2 ; 1   3 ]</code> (berbentuk susunan 2×2), maka determinannya adalah <code>|A| = (4 × 3) − (2 × 1) = 12 − 2 = 10</code> (berupa satu bilangan yaitu 10).
+          </div>
+        </div>
+      </div>
+
+      <!-- MATERI B -->
+      <div id="mat-b" class="mat-panel">
+        <div class="card">
+          <h3>Materi B: Determinan Matriks Ordo 2 × 2</h3>
+          <p>Misalkan diketahui matriks persegi berordo 2 × 2 dengan bentuk umum:</p>
+          <div class="math-center">
+            <code>A = [ a   b ; c   d ]</code> &nbsp;⟶&nbsp; <strong>det(A) = |A| = ad − bc</strong>
+          </div>
+
+          <div class="grid-2-col">
+            <div class="visual-box">
+              <strong>Visualisasi Perkalian Diagonal:</strong>
+              <div class="diag-2x2-demo">
+                <div class="d-cell down-bg">a</div>
+                <div class="d-cell up-bg">b</div>
+                <div class="d-cell up-bg">c</div>
+                <div class="d-cell down-bg">d</div>
+              </div>
+              <p class="small-note">
+                <span class="dot-down"></span> <strong>Diagonal Utama (Hijau):</strong> a × d (bertanda positif +)<br>
+                <span class="dot-up"></span> <strong>Diagonal Sekunder (Kuning):</strong> b × c (bertanda negatif −)
+              </p>
+            </div>
+
+            <div class="step-box">
+              <strong>Contoh Soal & Langkah Penyelesaian:</strong>
+              <p>Tentukan determinan matriks <code>B = [ 5   −3 ; 4   2 ]</code>!</p>
+              <ol class="step-list">
+                <li>Identifikasi elemen: <code>a = 5, b = −3, c = 4, d = 2</code>.</li>
+                <li>Kalikan diagonal utama: <code>a × d = 5 × 2 = 10</code>.</li>
+                <li>Kalikan diagonal sekunder: <code>b × c = (−3) × 4 = −12</code>.</li>
+                <li>Kurangkan hasilnya: <code>det(B) = 10 − (−12) = 10 + 12 = <strong>22</strong></code>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="mini-practice">
+            <h4>✍️ Latihan Mandiri Cepat (Ordo 2 × 2)</h4>
+            <p>Hitunglah determinan dari matriks <code>M = [ 6   4 ; −2   3 ]</code>:</p>
+            <div class="inline-check">
+              <input type="number" id="latihan2x2Input" placeholder="Ketik jawaban det(M)...">
+              <button type="button" class="btn btn-primary btn-sm" onclick="cekLatihan2x2()">Periksa Jawaban</button>
+            </div>
+            <div id="latihan2x2Fb" class="fb-inline"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATERI C -->
+      <div id="mat-c" class="mat-panel">
+        <div class="card">
+          <h3>Materi C: Determinan Matriks Ordo 3 × 3</h3>
+          <p>Untuk matriks berordo 3 × 3 dengan bentuk umum <code>A = [ a  b  c ; d  e  f ; g  h  i ]</code>, terdapat dua metode utama:</p>
+
+          <div class="method-block">
+            <h4>1. Metode Sarrus (Aturan Diagonal)</h4>
+            <p><strong>Langkah-langkah:</strong> Salin <strong>kolom ke-1</strong> dan <strong>kolom ke-2</strong> ke sebelah kanan garis determinan. Kemudian jumlahkan hasil kali 3 diagonal turun (bertanda +) dan kurangi dengan hasil kali 3 diagonal naik (bertanda −).</p>
+
+            <div class="sarrus-visual-card">
+              <div class="sarrus-grid">
+                <span>a</span><span>b</span><span>c</span><span class="col-copy">a</span><span class="col-copy">b</span>
+                <span>d</span><span>e</span><span>f</span><span class="col-copy">d</span><span class="col-copy">e</span>
+                <span>g</span><span>h</span><span>i</span><span class="col-copy">g</span><span class="col-copy">h</span>
+              </div>
+              <div class="sarrus-legend">
+                <span class="badge-green">Diagonal Turun (+): a·e·i + b·f·g + c·d·h</span>
+                <span class="badge-yellow">Diagonal Naik (−): − (c·e·g + a·f·h + b·d·i)</span>
+              </div>
+            </div>
+
+            <div class="math-center">
+              <strong>det(A) = aei + bfg + cdh − ceg − bdi − afh</strong>
+            </div>
+
+            <div class="example-callout">
+              <strong>Contoh Soal (Metode Sarrus):</strong><br>
+              Tentukan <code>det(P)</code> jika <code>P = [ 2  1  3 ; 0  4  −1 ; 1  2  2 ]</code>.<br>
+              • <strong>Diagonal Turun (+):</strong> <code>(2·4·2) + (1·(−1)·1) + (3·0·2) = 16 + (−1) + 0 = 15</code><br>
+              • <strong>Diagonal Naik (−):</strong> <code>(3·4·1) + (2·(−1)·2) + (1·0·2) = 12 + (−4) + 0 = 8</code><br>
+              • <strong>Hasil Akhir:</strong> <code>det(P) = 15 − 8 = <strong>7</strong></code>.
+            </div>
+          </div>
+
+          <div class="method-block" style="margin-top: 20px;">
+            <h4>2. Metode Ekspansi Kofaktor</h4>
+            <p><strong>Konsep Minor & Kofaktor:</strong> Minor <code>M<sub>ij</sub></code> adalah determinan submatriks 2 × 2 yang diperoleh setelah menghapus baris ke-<code>i</code> dan kolom ke-<code>j</code>. Kofaktor <code>C<sub>ij</sub></code> adalah minor yang dikalikan tanda posisi <code>(−1)<sup>i+j</sup></code>.</p>
+
+            <div class="cofactor-sign-box">
+              <strong>Pola Tanda Kofaktor 3 × 3:</strong>
+              <div class="sign-grid">
+                <span>+</span><span>−</span><span>+</span>
+                <span>−</span><span>+</span><span>−</span>
+                <span>+</span><span>−</span><span>+</span>
+              </div>
+              <small>Baris 1 menggunakan pola tanda: <strong>+  −  +</strong></small>
+            </div>
+
+            <p style="margin-top: 10px;"><strong>Pengembangan Berdasarkan Baris Pertama:</strong></p>
+            <div class="math-center">
+              <code>det(A) = +a · | e  f ; h  i | − b · | d  f ; g  i | + c · | d  e ; g  h |</code>
+            </div>
+
+            <div class="example-callout">
+              <strong>Contoh Soal Bertahap (Ekspansi Baris Pertama):</strong><br>
+              Gunakan matriks <code>P = [ 2  1  3 ; 0  4  −1 ; 1  2  2 ]</code>:<br>
+              1. Elemen <code>a₁₁ = 2</code> (tanda +): <code>+2 · ((4)(2) − (−1)(2)) = +2 · (8 + 2) = 20</code><br>
+              2. Elemen <code>a₁₂ = 1</code> (tanda −): <code>−1 · ((0)(2) − (−1)(1)) = −1 · (0 + 1) = −1</code><br>
+              3. Elemen <code>a₁₃ = 3</code> (tanda +): <code>+3 · ((0)(2) − (4)(1)) = +3 · (0 − 4) = −12</code><br>
+              4. Jumlahkan seluruhnya: <code>det(P) = 20 − 1 − 12 = <strong>7</strong></code> (Sama persis dengan metode Sarrus!).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATERI D -->
+      <div id="mat-d" class="mat-panel">
+        <div class="card">
+          <h3>Materi D: Perbandingan Metode Sarrus dan Ekspansi Kofaktor</h3>
+          <p>Kedua metode menghasilkan nilai determinan yang sama persis, namun memiliki karakteristik penggunaan yang berbeda:</p>
+
+          <div class="table-wrap">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Kriteria</th>
+                  <th>Metode Sarrus</th>
+                  <th>Metode Ekspansi Kofaktor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Langkah Pengerjaan</strong></td>
+                  <td>Menyalin dua kolom pertama ke sebelah kanan, lalu mengalikan 3 diagonal turun (+) dan 3 diagonal naik (−).</td>
+                  <td>Memilih satu baris/kolom, menentukan minor 2 × 2 untuk tiap elemen, lalu mengalikan dengan pola tanda kofaktor (+/−).</td>
+                </tr>
+                <tr>
+                  <td><strong>Ordo Matriks yang Didukung</strong></td>
+                  <td><strong>Hanya</strong> berlaku untuk matriks berordo <strong>3 × 3</strong>.</td>
+                  <td>Berlaku untuk <strong>semua ordo</strong> matriks persegi (2 × 2, 3 × 3, 4 × 4, dst.).</td>
+                </tr>
+                <tr>
+                  <td><strong>Kapan Sebaiknya Digunakan?</strong></td>
+                  <td>Sangat cepat dan praktis digunakan jika seluruh elemen matriks 3 × 3 berisi angka bukan nol.</td>
+                  <td>Sangat efektif jika matriks memiliki <strong>banyak angka nol (0)</strong> pada satu baris atau satu kolom tertentu.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button type="button" class="btn btn-outline" onclick="navKe('sec-tujuan')">← Sebelumnya</button>
+        <button type="button" class="btn btn-primary" onclick="navKe('sec-calc')">Lanjut ke Matrix Calculator →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. MATRIX CALCULATOR                                      -->
+    <!-- ========================================================= -->
+    <section id="sec-calc" class="section-view">
+      <div class="section-head">
+        <span class="step-label">Langkah 3 dari 7</span>
+        <h2>Matrix Calculator Interaktif</h2>
+        <p>Masukkan bilangan bulat (positif, negatif, atau nol), pilih metode penyelesaian, dan pelajari setiap langkah perhitungannya!</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="card">
+          <div class="calc-controls">
+            <div class="form-field">
+              <label for="calcOrdo">Pilih Ordo Matriks:</label>
+              <select id="calcOrdo" onchange="ubahOrdoKalkulator()">
+                <option value="2">Ordo 2 × 2</option>
+                <option value="3" selected>Ordo 3 × 3</option>
+              </select>
+            </div>
+
+            <div class="form-field" id="calcMethodWrap">
+              <label for="calcMethod">Metode Penyelesaian (3 × 3):</label>
+              <select id="calcMethod">
+                <option value="sarrus">Metode Sarrus (Aturan Diagonal)</option>
+                <option value="kofaktor">Metode Ekspansi Kofaktor (Baris 1)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="matrix-input-stage">
+            <span class="big-det-label">|A| =</span>
+            <div class="det-lines">
+              <div id="calcGridInputs" class="calc-grid-3"></div>
+            </div>
+          </div>
+
+          <div class="calc-btn-group">
+            <button type="button" class="btn btn-primary" onclick="hitungDeterminan()">🧮 HITUNG DETERMINAN</button>
+            <button type="button" class="btn btn-outline" onclick="resetKalkulator()">🔄 RESET</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📋 Hasil & Langkah Penyelesaian</h3>
+          <div id="calcOutputArea" class="calc-output-empty">
+            Masukkan angka pada matriks di samping lalu klik <strong>HITUNG DETERMINAN</strong> untuk melihat proses lengkapnya.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button type="button" class="btn btn-outline" onclick="navKe('sec-materi')">← Sebelumnya</button>
+        <button type="button" class="btn btn-primary" onclick="navKe('sec-challenge')">Lanjut ke Interactive Challenge →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. INTERACTIVE CHALLENGE                                  -->
+    <!-- ========================================================= -->
+    <section id="sec-challenge" class="section-view">
+      <div class="section-head">
+        <span class="step-label">Langkah 4 dari 7</span>
+        <h2>Interactive Challenge: Arena Determinan</h2>
+        <p>Taklukkan 3 level tantangan berurutan untuk meraih lencana Master Determinan dan mengumpulkan poin!</p>
+      </div>
+
+      <div class="challenge-hud">
+        <div>⭐ Poin Terkumpul: <strong id="chPoints">0</strong> / 90</div>
+        <div>📊 Progres Level: <strong id="chProgressText">Level 1 dari 3</strong></div>
+        <div class="badge-reward" id="chBadgeStatus">🎖️ Pemula Matriks</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-bar-fill" id="chProgressBar" style="width: 33%;"></div>
+      </div>
+
+      <div id="challengeStage" class="card"></div>
+
+      <div class="footer-nav">
+        <button type="button" class="btn btn-outline" onclick="navKe('sec-calc')">← Sebelumnya</button>
+        <button type="button" class="btn btn-primary" onclick="navKe('sec-kuis')">Lanjut ke Kuis Interaktif (20 Soal) →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. KUIS INTERAKTIF (20 SOAL)                              -->
+    <!-- ========================================================= -->
+    <section id="sec-kuis" class="section-view">
+      <div class="section-head">
+        <span class="step-label">Langkah 5 dari 7</span>
+        <h2>Kuis Interaktif Determinan Matriks</h2>
+        <p>Jawablah 20 soal pilihan ganda berikut (Konsep, Ordo 2×2, Sarrus 3×3, dan Kofaktor 3×3). Setiap soal langsung menampilkan pembahasan!</p>
+      </div>
+
+      <div class="quiz-sticky-bar">
+        <span>Terjawab: <strong id="quizAnswered">0</strong> / 20</span>
+        <span>Benar: <strong id="quizRight">0</strong></span>
+        <span>Nilai Sementara: <strong id="quizTempScore">0</strong></span>
+      </div>
+
+      <div id="quizQuestionsContainer"></div>
+
+      <div id="quizResultBanner" class="card result-highlight-card" style="display: none;">
+        <h3>🎉 Selamat! Kamu Telah Menyelesaikan 20 Soal Kuis</h3>
+        <div class="summary-4-grid">
+          <div class="s-pill"><span>Nilai Akhir</span><strong id="qFinalVal">0</strong></div>
+          <div class="s-pill"><span>Jawaban Benar</span><strong id="qFinalRight">0</strong></div>
+          <div class="s-pill"><span>Jawaban Salah</span><strong id="qFinalWrong">0</strong></div>
+          <div class="s-pill"><span>Predikat</span><strong id="qFinalGrade">-</strong></div>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button type="button" class="btn btn-outline" onclick="navKe('sec-challenge')">← Sebelumnya</button>
+        <button type="button" class="btn btn-primary" onclick="navKe('sec-refleksi')">Lanjut ke Refleksi Pembelajaran →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. REFLEKSI PEMBELAJARAN                                  -->
+    <!-- ========================================================= -->
+    <section id="sec-refleksi" class="section-view">
+      <div class="section-head">
+        <span class="step-label">Langkah 6 dari 7</span>
+        <h2>Refleksi Pembelajaran</h2>
+        <p>Tuliskan pemahaman dan pengalaman belajarmu pada kolom di bawah ini sebelum melihat halaman hasil akhir.</p>
+      </div>
+
+      <form id="formRefleksi" class="card">
+        <div class="form-field">
+          <label for="ref1">1. Apa perbedaan cara menentukan determinan matriks ordo 2 × 2 dan 3 × 3?</label>
+          <textarea id="ref1" rows="3" placeholder="Jelaskan perbedaan langkah atau rumusnya..." required></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="ref2">2. Metode apa yang paling mudah kamu pahami (Sarrus atau Ekspansi Kofaktor)? Mengapa?</label>
+          <textarea id="ref2" rows="3" placeholder="Tuliskan metode pilihanmu beserta alasannya..." required></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="ref3">3. Bagian mana yang masih membuatmu bingung?</label>
+          <textarea id="ref3" rows="3" placeholder="Tuliskan bagian yang masih membingungkan (atau tulis 'Tidak ada, sudah paham')..." required></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="ref4">4. Apa manfaat mempelajari determinan matriks?</label>
+          <textarea id="ref4" rows="3" placeholder="Tuliskan manfaat determinan dalam matematika maupun kehidupan sehari-hari..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Simpan Refleksi & Buka Hasil Belajar →</button>
+      </form>
+
+      <div class="footer-nav">
+        <button type="button" class="btn btn-outline" onclick="navKe('sec-kuis')">← Sebelumnya</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 8. HASIL BELAJAR                                          -->
+    <!-- ========================================================= -->
+    <section id="sec-hasil" class="section-view">
+      <div class="section-head">
+        <span class="step-label">Langkah 7 dari 7</span>
+        <h2>Laporan Hasil Belajar Peserta Didik</h2>
+        <p>Periksa rincian hasil belajar dan refleksimu di bawah ini, lalu klik tombol <strong>KIRIM HASIL BELAJAR</strong>.</p>
+      </div>
+
+      <div class="card final-report-card">
+        <div class="identity-summary">
+          <div><span>Nama Peserta Didik</span><strong id="outNama">-</strong></div>
+          <div><span>Kelas</span><strong id="outKelas">-</strong></div>
+          <div><span>Poin Challenge</span><strong id="outPoin">0</strong></div>
+        </div>
+
+        <div class="score-cards-4">
+          <div class="sc-box">
+            <span>Nilai Akhir</span>
+            <strong id="outNilai">0</strong>
+          </div>
+          <div class="sc-box">
+            <span>Jawaban Benar</span>
+            <strong id="outBenar" class="color-ok">0</strong>
+          </div>
+          <div class="sc-box">
+            <span>Jawaban Salah</span>
+            <strong id="outSalah" class="color-err">0</strong>
+          </div>
+          <div class="sc-box">
+            <span>Predikat</span>
+            <strong id="outPredikat">-</strong>
+          </div>
+        </div>
+
+        <div class="teacher-note-box">
+          <strong>📌 Catatan Hasil Belajar:</strong>
+          <p id="outCatatan">Selesaikan kuis untuk melihat catatan hasil belajar.</p>
+        </div>
+
+        <div class="reflection-preview">
+          <h4>💭 Jawaban Refleksi Kamu:</h4>
+          <p><strong>1. Perbedaan determinan 2×2 dan 3×3:</strong> <span id="outRef1">-</span></p>
+          <p><strong>2. Metode paling mudah dipahami:</strong> <span id="outRef2">-</span></p>
+          <p><strong>3. Bagian yang masih membingungkan:</strong> <span id="outRef3">-</span></p>
+          <p><strong>4. Manfaat mempelajari determinan:</strong> <span id="outRef4">-</span></p>
+        </div>
+
+        <div id="submitStatusBox" class="status-banner" style="display: none;"></div>
+
+        <div class="final-action-row">
+          <button type="button" id="btnKirimHasil" class="btn btn-primary btn-lg" onclick="kirimHasilKeServer()">
+            📤 KIRIM HASIL BELAJAR
+          </button>
+          <button type="button" class="btn btn-outline" onclick="ulangPembelajaran()">
+            🔄 Ulangi Pembelajaran
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================================
+    // STATE APLIKASI
+    // ==========================================================
+    const appData = {
+      nama: '',
+      kelas: '',
+      poinChallenge: 0,
+      levelDone: [false, false, false],
+      quizAnswered: {},
+      benar: 0,
+      salah: 0,
+      nilaiAkhir: 0,
+      predikat: 'Belum Selesai',
+      catatan: 'Selesaikan kuis untuk melihat catatan hasil belajar.',
+      ref1: '',
+      ref2: '',
+      ref3: '',
+      ref4: ''
+    };
+
+    // ==========================================================
+    // 1. HALAMAN PEMBUKA & NAVIGASI
+    // ==========================================================
+    document.getElementById('formIdentitas').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nama = document.getElementById('inputNama').value.trim();
+      const kelas = document.getElementById('inputKelas').value;
+      if (!nama || !kelas) return;
+
+      appData.nama = nama;
+      appData.kelas = kelas;
+
+      document.getElementById('chipNama').textContent = nama;
+      document.getElementById('chipKelas').textContent = kelas;
+      document.getElementById('studentChip').style.display = 'inline-block';
+      document.getElementById('mainTabs').style.display = 'flex';
+
+      updateTampilanHasil();
+      navKe('sec-tujuan');
+    });
+
+    function navKe(sectionId) {
+      document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(sectionId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === sectionId);
+      });
+
+      if (sectionId === 'sec-hasil') updateTampilanHasil();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => navKe(btn.dataset.target));
+    });
+
+    // Sub-tab Materi A - D
+    document.querySelectorAll('.sub-tab').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.mat-panel').forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById(this.dataset.mat).classList.add('active');
+      });
+    });
+
+    // Latihan Mandiri di Materi B
+    function cekLatihan2x2() {
+      const val = parseInt(document.getElementById('latihan2x2Input').value);
+      const fb = document.getElementById('latihan2x2Fb');
+      if (val === 26) {
+        fb.style.color = '#1b7a43';
+        fb.textContent = '✅ Benar! det(M) = (6 × 3) − (4 × (−2)) = 18 − (−8) = 26.';
+      } else {
+        fb.style.color = '#c0392b';
+        fb.textContent = '❌ Kurang tepat. Ingat: (6 × 3) − (4 × (−2)) = 18 − (−8).';
+      }
+    }
+
+    // ==========================================================
+    // 2. MATRIX CALCULATOR (2x2 & 3x3 SARRUS / KOFAKTOR)
+    // ==========================================================
+    function ubahOrdoKalkulator() {
+      const ordo = parseInt(document.getElementById('calcOrdo').value);
+      const grid = document.getElementById('calcGridInputs');
+      const methodWrap = document.getElementById('calcMethodWrap');
+
+      methodWrap.style.display = (ordo === 3) ? 'block' : 'none';
+      grid.className = (ordo === 2) ? 'calc-grid-2' : 'calc-grid-3';
+
+      const default2 = [4, 2, -1, 5];
+      const default3 = [2, 1, 3, 0, 4, -1, 1, 2, 2];
+      const vals = (ordo === 2) ? default2 : default3;
+
+      grid.innerHTML = vals.map((v, idx) => `
+        <input type="number" step="1" class="mat-inp" id="m_cell_${idx}" value="${v}" required>
+      `).join('');
+
+      document.getElementById('calcOutputArea').innerHTML = `
+        <div class="calc-output-empty">
+          Ordo ${ordo} × ${ordo} siap digunakan. Ubah angka jika perlu, lalu klik <strong>HITUNG DETERMINAN</strong>.
+        </div>
+      `;
+    }
+
+    function resetKalkulator() {
+      ubahOrdoKalkulator();
+    }
+
+    function formatNeg(num) {
+      return num < 0 ? `(${num})` : `${num}`;
+    }
+
+    function hitungDeterminan() {
+      const ordo = parseInt(document.getElementById('calcOrdo').value);
+      const out = document.getElementById('calcOutputArea');
+      const totalCells = ordo * ordo;
+      const nums = [];
+
+      for (let i = 0; i < totalCells; i++) {
+        const raw = document.getElementById(`m_cell_${i}`).value;
+        if (raw === '' || isNaN(raw)) {
+          out.innerHTML = `<div class="calc-step-card step-yellow">⚠️ Pastikan seluruh sel matriks diisi dengan angka yang valid!</div>`;
+          return;
+        }
+        nums.push(parseFloat(raw));
+      }
+
+      if (ordo === 2) {
+        const [a, b, c, d] = nums;
+        const diagUtama = a * d;
+        const diagSekunder = b * c;
+        const det = diagUtama - diagSekunder;
+
+        out.innerHTML = `
+          <div class="calc-step-card step-green">
+            <strong>Langkah 1 — Perkalian Diagonal Utama (+):</strong><br>
+            <code>a × d = ${formatNeg(a)} × ${formatNeg(d)} = <strong>${diagUtama}</strong></code>
+          </div>
+          <div class="calc-step-card step-yellow">
+            <strong>Langkah 2 — Perkalian Diagonal Sekunder (−):</strong><br>
+            <code>b × c = ${formatNeg(b)} × ${formatNeg(c)} = <strong>${diagSekunder}</strong></code>
+          </div>
+          <div class="calc-step-card step-sage">
+            <strong>Langkah 3 — Pengurangan Hasil Diagonal:</strong><br>
+            <code>det(A) = ${diagUtama} − ${formatNeg(diagSekunder)} = <strong>${det}</strong></code>
+          </div>
+          <div class="final-det-banner">det(A) = ${det}</div>
+        `;
+      } else {
+        const [a, b, c, d, e, f, g, h, i] = nums;
+        const method = document.getElementById('calcMethod').value;
+
+        if (method === 'sarrus') {
+          const d1 = a * e * i;
+          const d2 = b * f * g;
+          const d3 = c * d * h;
+          const sumDown = d1 + d2 + d3;
+
+          const u1 = c * e * g;
+          const u2 = a * f * h;
+          const u3 = b * d * i;
+          const sumUp = u1 + u2 + u3;
+
+          const det = sumDown - sumUp;
+
+          out.innerHTML = `
+            <div class="calc-step-card step-green">
+              <strong>Langkah 1 — Diagonal Turun (+):</strong><br>
+              • <code>a·e·i = ${formatNeg(a)}·${formatNeg(e)}·${formatNeg(i)} = ${d1}</code><br>
+              • <code>b·f·g = ${formatNeg(b)}·${formatNeg(f)}·${formatNeg(g)} = ${d2}</code><br>
+              • <code>c·d·h = ${formatNeg(c)}·${formatNeg(d)}·${formatNeg(h)} = ${d3}</code><br>
+              Total Diagonal Turun = <code>${d1} + ${formatNeg(d2)} + ${formatNeg(d3)} = <strong>${sumDown}</strong></code>
+            </div>
+            <div class="calc-step-card step-yellow">
+              <strong>Langkah 2 — Diagonal Naik (−):</strong><br>
+              • <code>c·e·g = ${formatNeg(c)}·${formatNeg(e)}·${formatNeg(g)} = ${u1}</code><br>
+              • <code>a·f·h = ${formatNeg(a)}·${formatNeg(f)}·${formatNeg(h)} = ${u2}</code><br>
+              • <code>b·d·i = ${formatNeg(b)}·${formatNeg(d)}·${formatNeg(i)} = ${u3}</code><br>
+              Total Diagonal Naik = <code>${u1} + ${formatNeg(u2)} + ${formatNeg(u3)} = <strong>${sumUp}</strong></code>
+            </div>
+            <div class="calc-step-card step-sage">
+              <strong>Langkah 3 — Selisih Total Diagonal:</strong><br>
+              <code>det(A) = ${sumDown} − ${formatNeg(sumUp)} = <strong>${det}</strong></code>
+            </div>
+            <div class="final-det-banner">det(A) = ${det}</div>
+          `;
+        } else {
+          const m11 = (e * i) - (f * h);
+          const m12 = (d * i) - (f * g);
+          const m13 = (d * h) - (e * g);
+
+          const term1 = a * m11;
+          const term2 = -b * m12;
+          const term3 = c * m13;
+          const det = term1 + term2 + term3;
+
+          out.innerHTML = `
+            <div class="calc-step-card step-green">
+              <strong>Langkah 1 — Kofaktor Elemen a₁₁ = ${a} (Tanda +):</strong><br>
+              <code>+${formatNeg(a)} · [(${formatNeg(e)}·${formatNeg(i)}) − (${formatNeg(f)}·${formatNeg(h)})] = ${formatNeg(a)} · (${m11}) = <strong>${term1}</strong></code>
+            </div>
+            <div class="calc-step-card step-yellow">
+              <strong>Langkah 2 — Kofaktor Elemen a₁₂ = ${b} (Tanda −):</strong><br>
+              <code>−${formatNeg(b)} · [(${formatNeg(d)}·${formatNeg(i)}) − (${formatNeg(f)}·${formatNeg(g)})] = ${formatNeg(-b)} · (${m12}) = <strong>${term2}</strong></code>
+            </div>
+            <div class="calc-step-card step-sage">
+              <strong>Langkah 3 — Kofaktor Elemen a₁₃ = ${c} (Tanda +):</strong><br>
+              <code>+${formatNeg(c)} · [(${formatNeg(d)}·${formatNeg(h)}) − (${formatNeg(e)}·${formatNeg(g)})] = ${formatNeg(c)} · (${m13}) = <strong>${term3}</strong></code>
+            </div>
+            <div class="final-det-banner">det(A) = ${term1} + ${formatNeg(term2)} + ${formatNeg(term3)} = ${det}</div>
+          `;
+        }
+      }
+    }
+    ubahOrdoKalkulator();
+
+    // ==========================================================
+    // 3. INTERACTIVE CHALLENGE (3 LEVEL)
+    // ==========================================================
+    const challengeData = [
+      {
+        level: 1,
+        title: 'LEVEL 1: Determinan Ordo 2 × 2 (+30 Poin)',
+        prompt: 'Hitunglah determinan dari matriks A = [ −3   4 ; 2   −5 ]!',
+        options: ['7', '−7', '23', '−23'],
+        correct: 0,
+        explain: 'det(A) = (−3)(−5) − (4)(2) = 15 − 8 = 7.',
+        badge: '🥉 Penjelajah 2×2'
+      },
+      {
+        level: 2,
+        title: 'LEVEL 2: Determinan Ordo 3 × 3 Metode Sarrus (+30 Poin)',
+        prompt: 'Diketahui matriks B = [ 1  2  0 ; 3  1  2 ; 0  1  3 ]. Dengan metode Sarrus, jumlah diagonal turun adalah 3 + 0 + 0 = 3, dan jumlah diagonal naik adalah 0 + 2 + 18 = 20. Berapa hasil akhir det(B)?',
+        options: ['−17', '17', '23', '−23'],
+        correct: 0,
+        explain: 'det(B) = (Jumlah Diagonal Turun) − (Jumlah Diagonal Naik) = 3 − 20 = −17.',
+        badge: '🥈 Ahli Sarrus 3×3'
+      },
+      {
+        level: 3,
+        title: 'LEVEL 3: Master Determinan (+30 Poin)',
+        prompt: 'Matriks C = [ 0  0  5 ; 2  4  1 ; 3  1  2 ] memiliki dua angka nol pada baris pertama. Metode tercepat dan hasil determinannya adalah...',
+        options: [
+          'Ekspansi Kofaktor Baris 1, hasilnya −50',
+          'Ekspansi Kofaktor Baris 1, hasilnya 50',
+          'Metode Sarrus, hasilnya −10',
+          'Metode Sarrus, hasilnya 10'
+        ],
+        correct: 0,
+        explain: 'Ekspansi baris pertama hanya perlu menghitung elemen ketiga: +5 · ((2×1) − (4×3)) = 5 · (2 − 12) = 5 · (−10) = −50.',
+        badge: '🥇 Master Determinan'
+      }
+    ];
+
+    function renderChallenge(idx) {
+      const stage = document.getElementById('challengeStage');
+      if (idx >= challengeData.length) {
+        stage.innerHTML = `
+          <div style="text-align: center; padding: 18px;">
+            <h3>🏆 Luar Biasa! Semua Level Tantangan Selesai!</h3>
+            <p style="margin: 10px 0;">Kamu mengumpulkan <strong>${appData.poinChallenge} Poin</strong> dan meraih gelar <strong>🥇 Master Determinan</strong>.</p>
+            <button type="button" class="btn btn-primary" onclick="navKe('sec-kuis')">Lanjut ke Kuis 20 Soal →</button>
+          </div>
+        `;
+        return;
+      }
+
+      const ch = challengeData[idx];
+      const optsHtml = ch.options.map((opt, i) => `
+        <button type="button" class="ch-option-btn" onclick="jawabChallenge(${idx}, ${i})">${['A', 'B', 'C', 'D'][i]}. ${opt}</button>
+      `).join('');
+
+      stage.innerHTML = `
+        <span class="step-label">${ch.title}</span>
+        <p style="font-weight: 700; font-size: 1rem; margin-top: 6px;">${ch.prompt}</p>
+        <div>${optsHtml}</div>
+        <div id="chFeedbackBox"></div>
+      `;
+    }
+
+    function jawabChallenge(idx, optIdx) {
+      const ch = challengeData[idx];
+      const fb = document.getElementById('chFeedbackBox');
+
+      if (optIdx === ch.correct) {
+        if (!appData.levelDone[idx]) {
+          appData.levelDone[idx] = true;
+          appData.poinChallenge += 30;
+          document.getElementById('chPoints').textContent = appData.poinChallenge;
+          document.getElementById('chBadgeStatus').textContent = ch.badge;
+        }
+
+        const pct = Math.round(((idx + 1) / 3) * 100);
+        document.getElementById('chProgressBar').style.width = pct + '%';
+        document.getElementById('chProgressText').textContent = idx < 2 ? `Level ${idx + 2} dari 3` : 'Selesai (3/3)';
+
+        fb.className = 'ch-fb ch-ok';
+        fb.innerHTML = `
+          <strong>✅ Tepat Sekali! (+30 Poin)</strong><br>${ch.explain}<br><br>
+          <button type="button" class="btn btn-primary btn-sm" onclick="renderChallenge(${idx + 1})">
+            ${idx < 2 ? 'Lanjut ke Level ' + (idx + 2) + ' →' : 'Lihat Penghargaan 🏆'}
+          </button>
+        `;
+      } else {
+        fb.className = 'ch-fb ch-err';
+        fb.innerHTML = '❌ <strong>Belum tepat.</strong> Periksa kembali tanda positif/negatif pada perkaliannya dan coba pilih lagi!';
+      }
+    }
+    renderChallenge(0);
+
+    // ==========================================================
+    // 4. KUIS INTERAKTIF (20 SOAL TERVERIFIKASI SECARA MATEMATIS)
+    // ==========================================================
+    const soalBank20 = [
+      // --- 5 SOAL PEMAHAMAN KONSEP ---
+      {
+        kategori: 'Pemahaman Konsep',
+        tanya: '1. Pernyataan yang paling tepat mengenai determinan matriks adalah...',
+        opsi: [
+          'Nilai bilangan tunggal yang hanya dimiliki oleh matriks persegi.',
+          'Susunan bilangan baru yang diperoleh dari menukar baris dan kolom.',
+          'Hasil penjumlahan seluruh elemen pada matriks persegi panjang.',
+          'Matriks yang seluruh elemen diagonal utamanya bernilai satu.'
+        ],
+        kunci: 0,
+        bahas: 'Determinan adalah nilai skalar (bilangan tunggal) yang terdefinisi khusus untuk matriks persegi (ordo n × n).'
+      },
+      {
+        kategori: 'Pemahaman Konsep',
+        tanya: '2. Manakah di antara matriks berikut yang TIDAK memiliki nilai determinan?',
+        opsi: [
+          'Matriks berordo 2 × 3',
+          'Matriks berordo 1 × 1',
+          'Matriks berordo 2 × 2',
+          'Matriks berordo 3 × 3'
+        ],
+        kunci: 0,
+        bahas: 'Matriks berordo 2 × 3 bukan matriks persegi (jumlah baris ≠ jumlah kolom), sehingga tidak memiliki determinan.'
+      },
+      {
+        kategori: 'Pemahaman Konsep',
+        tanya: '3. Dalam metode ekspansi kofaktor untuk matriks berordo 3 × 3, pola tanda kofaktor pada baris pertama (kolom 1, kolom 2, kolom 3) berturut-turut adalah...',
+        opsi: ['+ , − , +', '− , + , −', '+ , + , −', '− , − , +'],
+        kunci: 0,
+        bahas: 'Pola tanda kofaktor berasal dari (−1)^(i+j). Untuk baris 1: (−1)² = +, (−1)³ = −, (−1)⁴ = +.'
+      },
+      {
+        kategori: 'Pemahaman Konsep',
+        tanya: '4. Jika seluruh elemen pada salah satu baris sebuah matriks persegi bernilai nol (0), maka nilai determinan matriks tersebut adalah...',
+        opsi: ['0', '1', '−1', 'Tidak dapat ditentukan'],
+        kunci: 0,
+        bahas: 'Setiap suku perkalian pada determinan akan memuat satu elemen dari baris nol tersebut sehingga hasilnya selalu 0.'
+      },
+      {
+        kategori: 'Pemahaman Konsep',
+        tanya: '5. Keunggulan utama metode ekspansi kofaktor dibandingkan metode Sarrus adalah...',
+        opsi: [
+          'Dapat digunakan untuk matriks persegi ordo lebih dari 3 × 3 dan cepat jika banyak elemen nol.',
+          'Tidak memerlukan perhitungan perkalian dan pengurangan sama sekali.',
+          'Hanya berlaku untuk matriks yang semua angkanya positif.',
+          'Menghasilkan dua nilai determinan yang berbeda untuk satu matriks.'
+        ],
+        kunci: 0,
+        bahas: 'Metode Sarrus terbatas pada ordo 3 × 3, sedangkan ekspansi kofaktor berlaku umum untuk semua matriks persegi n × n.'
+      },
+
+      // --- 5 SOAL DETERMINAN ORDO 2 x 2 ---
+      {
+        kategori: 'Determinan 2 × 2',
+        tanya: '6. Nilai determinan dari matriks A = [ 7   3 ; 5   2 ] adalah...',
+        opsi: ['−1', '1', '29', '−29'],
+        kunci: 0,
+        bahas: 'det(A) = (7 × 2) − (3 × 5) = 14 − 15 = −1.'
+      },
+      {
+        kategori: 'Determinan 2 × 2',
+        tanya: '7. Diketahui matriks B = [ −4   −2 ; 3   5 ]. Nilai |B| adalah...',
+        opsi: ['−14', '−26', '14', '26'],
+        kunci: 0,
+        bahas: '|B| = (−4 × 5) − (−2 × 3) = −20 − (−6) = −20 + 6 = −14.'
+      },
+      {
+        kategori: 'Determinan 2 × 2',
+        tanya: '8. Jika matriks C = [ x   4 ; 3   6 ] merupakan matriks singular (determinannya sama dengan 0), maka nilai x adalah...',
+        opsi: ['2', '−2', '8', '12'],
+        kunci: 0,
+        bahas: 'det(C) = 0 ⟹ 6x − (4 × 3) = 0 ⟹ 6x = 12 ⟹ x = 2.'
+      },
+      {
+        kategori: 'Determinan 2 × 2',
+        tanya: '9. Dalam penyelesaian sistem persamaan linear 2x + y = 7 dan 3x + 2y = 12 menggunakan aturan Cramer, nilai determinan matriks koefisien D adalah...',
+        opsi: ['1', '−1', '7', '−7'],
+        kunci: 0,
+        bahas: 'Matriks koefisien = [ 2  1 ; 3  2 ]. Maka D = (2 × 2) − (1 × 3) = 4 − 3 = 1.'
+      },
+      {
+        kategori: 'Determinan 2 × 2',
+        tanya: '10. Diketahui P = [ 3  1 ; 2  4 ] dan Q = [ 1  0 ; −1  2 ]. Nilai dari det(P) + det(Q) adalah...',
+        opsi: ['12', '8', '10', '14'],
+        kunci: 0,
+        bahas: 'det(P) = (3×4) − (1×2) = 12 − 2 = 10. det(Q) = (1×2) − (0×−1) = 2. Jadi det(P) + det(Q) = 10 + 2 = 12.'
+      },
+
+      // --- 5 SOAL DETERMINAN ORDO 3 x 3 METODE SARRUS ---
+      {
+        kategori: 'Ordo 3 × 3 (Sarrus)',
+        tanya: '11. Dengan metode Sarrus, determinan matriks diagonal D = [ 2  0  0 ; 0  −3  0 ; 0  0  4 ] adalah...',
+        opsi: ['−24', '24', '3', '0'],
+        kunci: 0,
+        bahas: 'Diagonal turun pertama = 2 × (−3) × 4 = −24. Semua diagonal lainnya memuat angka 0, sehingga det(D) = −24.'
+      },
+      {
+        kategori: 'Ordo 3 × 3 (Sarrus)',
+        tanya: '12. Hitunglah nilai determinan matriks M = [ 1  2  3 ; 0  1  4 ; 5  6  0 ] menggunakan metode Sarrus!',
+        opsi: ['1', '−1', '39', '−39'],
+        kunci: 0,
+        bahas: 'Turun: (1·1·0) + (2·4·5) + (3·0·6) = 0 + 40 + 0 = 40. Naik: (3·1·5) + (1·4·6) + (2·0·0) = 15 + 24 + 0 = 39. det(M) = 40 − 39 = 1.'
+      },
+      {
+        kategori: 'Ordo 3 × 3 (Sarrus)',
+        tanya: '13. Diketahui matriks K = [ 2  −1  1 ; 3  0  2 ; 1  2  −1 ]. Jumlah hasil perkalian tiga diagonal turun pada metode Sarrus adalah...',
+        opsi: ['4', '−4', '10', '−10'],
+        kunci: 0,
+        bahas: 'Diagonal turun: (2·0·(−1)) + ((−1)·2·1) + (1·3·2) = 0 + (−2) + 6 = 4.'
+      },
+      {
+        kategori: 'Ordo 3 × 3 (Sarrus)',
+        tanya: '14. Pada matriks K = [ 2  −1  1 ; 3  0  2 ; 1  2  −1 ] dari soal sebelumnya, nilai akhir det(K) adalah...',
+        opsi: ['−7', '7', '15', '−15'],
+        kunci: 0,
+        bahas: 'Diagonal turun = 4. Diagonal naik: (1·0·1) + (2·2·2) + ((−1)·3·(−1)) = 0 + 8 + 3 = 11. Maka det(K) = 4 − 11 = −7.'
+      },
+      {
+        kategori: 'Ordo 3 × 3 (Sarrus)',
+        tanya: '15. Jika determinan matriks S = [ 1  1  1 ; 2  p  1 ; 3  1  2 ] sama dengan −2, nilai p yang memenuhi adalah...',
+        opsi: ['2', '1', '0', '−2'],
+        kunci: 0,
+        bahas: 'Turun: (1·p·2) + (1·1·3) + (1·2·1) = 2p + 5. Naik: (1·p·3) + (1·1·1) + (1·2·2) = 3p + 5. det(S) = (2p + 5) − (3p + 5) = −p. Karena −p = −2, maka p = 2.'
+      },
+
+      // --- 5 SOAL DETERMINAN ORDO 3 x 3 METODE EKSPANSI KOFAKTOR ---
+      {
+        kategori: 'Ordo 3 × 3 (Kofaktor)',
+        tanya: '16. Diketahui matriks A = [ 3  2  1 ; 4  5  6 ; 7  8  9 ]. Minor elemen a₁₁ (M₁₁) adalah...',
+        opsi: ['−3', '3', '93', '−93'],
+        kunci: 0,
+        bahas: 'Hapus baris 1 dan kolom 1 sehingga tersisa [ 5  6 ; 8  9 ]. M₁₁ = (5 × 9) − (6 × 8) = 45 − 48 = −3.'
+      },
+      {
+        kategori: 'Ordo 3 × 3 (Kofaktor)',
+        tanya: '17. Pada matriks B = [ 2  4  1 ; 3  0  5 ; 1  2  6 ], nilai kofaktor C₁₂ adalah...',
+        opsi: ['−13', '13', '23', '−23'],
+        kunci: 0,
+        bahas: 'M₁₂ = | 3  5 ; 1  6 | = (3×6) − (5×1) = 18 − 5 = 13. Karena posisi (1,2) bertanda negatif (−), maka C₁₂ = −13.'
+      },
+      {
+        kategori: 'Ordo 3 × 3 (Kofaktor)',
+        tanya: '18. Dengan ekspansi kofaktor baris pertama, nilai determinan matriks P = [ 4  0  0 ; 7  3  2 ; 9  1  5 ] adalah...',
+        opsi: ['52', '68', '13', '−52'],
+        kunci: 0,
+        bahas: 'Karena a₁₂ = 0 dan a₁₃ = 0, cukup hitung +4 · | 3  2 ; 1  5 | = 4 · ((3×5) − (2×1)) = 4 · (15 − 2) = 4 × 13 = 52.'
+      },
+      {
+        kategori: 'Ordo 3 × 3 (Kofaktor)',
+        tanya: '19. Hitunglah determinan matriks Q = [ 1  0  −2 ; 3  2  1 ; 0  4  5 ] menggunakan ekspansi kofaktor baris pertama!',
+        opsi: ['−18', '18', '30', '−30'],
+        kunci: 0,
+        bahas: '+1·((2×5)−(1×4)) − 0 + (−2)·((3×4)−(2×0)) = 1·(10−4) − 2·(12−0) = 6 − 24 = −18.'
+      },
+      {
+        kategori: 'Ordo 3 × 3 (Kofaktor)',
+        tanya: '20. (HOTS) Seorang programmer grafis memeriksa apakah tiga titik koordinat membentuk segitiga atau segaris menggunakan matriks T = [ 1  2  1 ; 3  4  1 ; 5  6  1 ]. Dengan ekspansi baris pertama, det(T) bernilai...',
+        opsi: ['0 (ketiga titik segaris)', '2 (membentuk segitiga)', '−2 (membentuk segitiga)', '4 (membentuk segitiga)'],
+        kunci: 0,
+        bahas: '+1·(4−6) − 2·(3−5) + 1·(18−20) = 1·(−2) − 2·(−2) + 1·(−2) = −2 + 4 − 2 = 0. Karena det(T) = 0, ketiga titik segaris.'
+      }
+    ];
+
+    function renderQuiz20() {
+      const container = document.getElementById('quizQuestionsContainer');
+      container.innerHTML = soalBank20.map((q, qIdx) => {
+        const optsHtml = q.opsi.map((opt, oIdx) => `
+          <button type="button" class="q-choice-btn" id="qbtn_${qIdx}_${oIdx}" onclick="pilihJawaban20(${qIdx}, ${oIdx})">
+            <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+          </button>
+        `).join('');
+
+        return `
+          <div class="quiz-item-card">
+            <div class="quiz-header-meta">
+              <span>Soal ${qIdx + 1} dari 20</span>
+              <span class="cat-pill">${q.kategori}</span>
+            </div>
+            <div class="quiz-question-text">${q.tanya}</div>
+            <div class="quiz-opt-list">${optsHtml}</div>
+            <div class="quiz-exp-box" id="qexp_${qIdx}" style="display: none;"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pilihJawaban20(qIdx, oIdx) {
+      if (appData.quizAnswered[qIdx] !== undefined) return;
+
+      const soal = soalBank20[qIdx];
+      const isCorrect = (oIdx === soal.kunci);
+      appData.quizAnswered[qIdx] = isCorrect;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qbtn_${qIdx}_${i}`);
+        btn.disabled = true;
+        if (i === soal.kunci) btn.classList.add('ans-correct');
+        if (i === oIdx && !isCorrect) btn.classList.add('ans-wrong');
+      }
+
+      const exp = document.getElementById(`qexp_${qIdx}`);
+      exp.style.display = 'block';
+      exp.innerHTML = `
+        <strong>${isCorrect ? '✅ Jawaban Benar!' : '❌ Jawaban Kurang Tepat.'}</strong><br>
+        <strong>Pembahasan:</strong> ${soal.bahas}
+      `;
+
+      hitungNilai20();
+    }
+
+    function hitungNilai20() {
+      const keys = Object.keys(appData.quizAnswered);
+      const totalAnswered = keys.length;
+      let benar = 0;
+      keys.forEach(k => { if (appData.quizAnswered[k]) benar++; });
+
+      const salah = 20 - benar;
+      const nilai = (benar / 20) * 100;
+
+      let predikat = 'Perlu Bimbingan';
+      let catatan = 'Terus berlatih menggunakan Matrix Calculator untuk memahami pola tanda positif dan negatif pada determinan.';
+      if (nilai >= 90) {
+        predikat = 'Sangat Baik (A)';
+        catatan = 'Luar biasa! Kamu menguasai konsep determinan ordo 2×2 maupun 3×3 (Sarrus & Kofaktor) dengan sangat teliti.';
+      } else if (nilai >= 80) {
+        predikat = 'Baik (B)';
+        catatan = 'Bagus! Pemahamanmu sudah kuat. Periksa kembali ketelitian hitung pada bilangan negatif agar semakin sempurna.';
+      } else if (nilai >= 70) {
+        predikat = 'Cukup (C)';
+        catatan = 'Cukup baik. Ulangi latihan pada bagian ekspansi kofaktor dan diagonal naik metode Sarrus.';
+      }
+
+      appData.benar = benar;
+      appData.salah = salah;
+      appData.nilaiAkhir = nilai;
+      appData.predikat = predikat;
+      appData.catatan = catatan;
+
+      document.getElementById('quizAnswered').textContent = totalAnswered;
+      document.getElementById('quizRight').textContent = benar;
+      document.getElementById('quizTempScore').textContent = nilai;
+
+      if (totalAnswered === 20) {
+        document.getElementById('quizResultBanner').style.display = 'block';
+        document.getElementById('qFinalVal').textContent = nilai;
+        document.getElementById('qFinalRight').textContent = benar;
+        document.getElementById('qFinalWrong').textContent = salah;
+        document.getElementById('qFinalGrade').textContent = predikat;
+      }
+    }
+    renderQuiz20();
+
+    // ==========================================================
+    // 5. REFLEKSI & HALAMAN HASIL BELAJAR
+    // ==========================================================
+    document.getElementById('formRefleksi').addEventListener('submit', function(e) {
+      e.preventDefault();
+      appData.ref1 = document.getElementById('ref1').value.trim();
+      appData.ref2 = document.getElementById('ref2').value.trim();
+      appData.ref3 = document.getElementById('ref3').value.trim();
+      appData.ref4 = document.getElementById('ref4').value.trim();
+
+      updateTampilanHasil();
+      navKe('sec-hasil');
+    });
+
+    function updateTampilanHasil() {
+      document.getElementById('outNama').textContent = appData.nama || '-';
+      document.getElementById('outKelas').textContent = appData.kelas || '-';
+      document.getElementById('outPoin').textContent = appData.poinChallenge + ' Poin';
+      document.getElementById('outNilai').textContent = appData.nilaiAkhir;
+      document.getElementById('outBenar').textContent = appData.benar;
+      document.getElementById('outSalah').textContent = appData.salah;
+      document.getElementById('outPredikat').textContent = appData.predikat;
+      document.getElementById('outCatatan').textContent = appData.catatan;
+
+      document.getElementById('outRef1').textContent = appData.ref1 || '(Belum diisi)';
+      document.getElementById('outRef2').textContent = appData.ref2 || '(Belum diisi)';
+      document.getElementById('outRef3').textContent = appData.ref3 || '(Belum diisi)';
+      document.getElementById('outRef4').textContent = appData.ref4 || '(Belum diisi)';
+    }
+
+    function kirimHasilKeServer() {
+      const statusBox = document.getElementById('submitStatusBox');
+      const btn = document.getElementById('btnKirimHasil');
+
+      if (!appData.nama || !appData.kelas) {
+        statusBox.style.display = 'block';
+        statusBox.style.background = '#fdecea';
+        statusBox.style.color = '#c0392b';
+        statusBox.textContent = '⚠️ Silakan isi Nama dan Kelas pada Halaman Pembuka terlebih dahulu.';
+        return;
+      }
+
+      if (!appData.ref1 || !appData.ref2 || !appData.ref3 || !appData.ref4) {
+        statusBox.style.display = 'block';
+        statusBox.style.background = '#fdecea';
+        statusBox.style.color = '#c0392b';
+        statusBox.textContent = '⚠️ Silakan lengkapi ke-4 kolom pada bagian Refleksi Pembelajaran terlebih dahulu.';
+        return;
+      }
+
+      const payload = {
+        nama: appData.nama,
+        kelas: appData.kelas,
+        poinChallenge: appData.poinChallenge,
+        benar: appData.benar,
+        salah: appData.salah,
+        nilaiAkhir: appData.nilaiAkhir,
+        predikat: appData.predikat,
+        catatan: appData.catatan,
+        ref1: appData.ref1,
+        ref2: appData.ref2,
+        ref3: appData.ref3,
+        ref4: appData.ref4
+      };
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Mengirim hasil belajar...';
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            btn.disabled = false;
+            btn.textContent = '✅ HASIL BELAJAR TERKIRIM';
+            statusBox.style.display = 'block';
+            statusBox.style.background = res.status === 'success' ? '#e3f7ec' : '#fef7d4';
+            statusBox.style.color = res.status === 'success' ? '#1b7a43' : '#7d610e';
+            statusBox.textContent = res.message;
+          })
+          .withFailureHandler(function(err) {
+            btn.disabled = false;
+            btn.textContent = '📤 KIRIM HASIL BELAJAR';
+            statusBox.style.display = 'block';
+            statusBox.style.background = '#fdecea';
+            statusBox.style.color = '#c0392b';
+            statusBox.textContent = 'Terjadi kesalahan saat mengirim: ' + err.message;
+          })
+          .simpanHasilDeterminan(payload);
+      } else {
+        btn.disabled = false;
+        btn.textContent = '📤 KIRIM HASIL BELAJAR';
+        statusBox.style.display = 'block';
+        statusBox.style.background = '#e3f7ec';
+        statusBox.style.color = '#1b7a43';
+        statusBox.textContent = 'Mode pratinjau lokal: Data valid dan siap tersimpan otomatis setelah di-deploy pada Google Apps Script.';
+      }
+    }
+
+    function ulangPembelajaran() {
+      if (confirm('Apakah kamu yakin ingin mengulang pembelajaran dari awal?')) {
+        location.reload();
+      }
+    }
+  </script>
+</body>
+</html>
